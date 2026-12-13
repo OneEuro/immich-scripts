@@ -95,7 +95,7 @@ if [[ "${DEV}" == /dev/md* ]]; then
 
     mdadm --detail "${DEV}"
 
-    RAID_STATE="$(mdadm --detail "${DEV}" | awk -F ': ' '/State :/ {print $2; exit}')"
+    RAID_STATE="$(mdadm --detail "${DEV}" | awk -F ': ' '/State :/ {gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2); print $2; exit}')"
     RAID_LEVEL="$(mdadm --detail "${DEV}" | awk -F ': ' '/Raid Level :/ {print $2; exit}')"
     RAID_ACTIVE="$(mdadm --detail "${DEV}" | awk -F ': ' '/Active Devices :/ {print $2; exit}')"
     RAID_TOTAL="$(mdadm --detail "${DEV}" | awk -F ': ' '/Raid Devices :/ {print $2; exit}')"
